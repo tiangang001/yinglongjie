@@ -1,0 +1,43 @@
+{
+  "_atlas-DRyvpstZ.js": {
+    "file": "assets/atlas-DRyvpstZ.js",
+    "name": "atlas"
+  },
+  "_story-C_7InxUd.js": {
+    "file": "assets/story-C_7InxUd.js",
+    "name": "story"
+  },
+  "index.html": {
+    "file": "assets/index-CRnZShfi.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "src/engine.js"
+    ]
+  },
+  "src/engine.js": {
+    "file": "assets/engine-DOtOh7Nm.js",
+    "name": "engine",
+    "src": "src/engine.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_atlas-DRyvpstZ.js",
+      "_story-C_7InxUd.js"
+    ],
+    "dynamicImports": [
+      "src/sky.js"
+    ]
+  },
+  "src/sky.js": {
+    "file": "assets/sky-pvZGyUJQ.js",
+    "name": "sky",
+    "src": "src/sky.js",
+    "isDynamicEntry": true
+  },
+  "style.css": {
+    "file": "assets/style-7FqLd3ld.css",
+    "src": "style.css"
+  }
+}

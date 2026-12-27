@@ -1,5 +1,5 @@
-﻿<!doctype html><html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>应龙劫 · 长歌篇 | 试玩记录</title>
+<!doctype html><html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>应龙劫 | 试玩记录</title>
 <style>
 *{box-sizing:border-box}body{background:#101b31;color:#fbefd8;margin:0;font:16px/1.7 "Microsoft YaHei",sans-serif}main{max-width:850px;margin:auto;padding:25px 18px 80px}
 h1,h2{font-family:STKaiti,KaiTi,serif;font-weight:500;letter-spacing:2px;margin:8px 0}h1{font-size:36px}h2{font-size:24px;color:#ffdfab}article,section{padding:18px 20px;border:1px solid #45516a;background:linear-gradient(107deg,#1e2c45,#18233b);margin:18px 0;border-radius:14px}p{margin:9px 0}
@@ -8,7 +8,7 @@ label{display:block}textarea{min-height:96px}small,.muted{color:#bed2e0}b,output
 #result{white-space:pre-line;line-height:2}.badge{color:#efc17f;letter-spacing:4px;font-size:13px}#export{min-height:300px}footer{margin-top:24px;font-size:14px;color:#bcc6d8}
 </style></head>
 <body><main>
-<div class="badge">纸 海 棠　／　长 歌 篇　　独 立 试 玩　　CD73083C</div>
+<div class="badge">应 龙 劫　　独 立 试 玩　　春归版</div>
 <h1>这趟旅程，你记住了什么？</h1>
 <p class="muted">请独立填写。这里不收集姓名，不联网，不会自动发送。记录只留在这台设备的浏览器里。换设备前请导出。</p>
 <form id="sheet">
@@ -43,7 +43,7 @@ function update(){
  rows.forEach(([title,n,h,threshold],i)=>{let v=data['B'+(i+1)],s=v===''?null:1+threshold.filter(x=>+v>=x).length;if(i===2&&s){if(!data.静音)s=null;else if(data.静音!=='正常')s=Math.min(2,s)}if(i===5&&!data.自由回忆.trim())s=null;el('s'+i).value=s?s+' 分':'待验';scores.push(s)});
  el('result').textContent='真人独立评分　'+scores.map((v,i)=>'B'+(i+1)+' '+(v||'待验')).join('　')+'\n'+(scores.every(Boolean)?'个人平均 '+(scores.reduce((a,b)=>a+b,0)/6).toFixed(2)+' / 5，仍需与独立评审对照。':'尚有未验证维度，暂不计算总分。');
  try{localStorage.setItem(store,JSON.stringify(data));el('state').textContent='记录已保留在当前浏览器。'}catch{el('state').textContent='浏览器未保存，请使用下方的保存按钮。'}
- el('export').value='应龙劫 · 长歌篇　试玩记录　CD73083C\n'+Object.entries(data).filter(([k])=>k!=='已展开').map(([k,v])=>k+'　'+(v||'未填写')).join('\n')+'\n'+el('result').textContent
+ el('export').value='应龙劫　试玩记录　春归版\n'+Object.entries(data).filter(([k])=>k!=='已展开').map(([k,v])=>k+'　'+(v||'未填写')).join('\n')+'\n'+el('result').textContent
 }
 try{let saved=JSON.parse(localStorage.getItem(store)||'{}');for(let [k,v] of Object.entries(saved))if(form.elements[k])form.elements[k].value=v;el('ratings').hidden=!saved.已展开}catch{}
 function lock(){
@@ -53,5 +53,5 @@ if(!el('ratings').hidden)lock();
 el('unlock').onclick=()=>{lock();update();el('ratings').scrollIntoView()};
 form.oninput=update;form.onsubmit=e=>e.preventDefault();
 el('preview').onclick=()=>{update();el('export').hidden=false;el('export').select()};
-el('download').onclick=()=>{update();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',el('export').value],{type:'text/plain;charset=utf-8'}));a.download='长歌篇试玩记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};update();
+el('download').onclick=()=>{update();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',el('export').value],{type:'text/plain;charset=utf-8'}));a.download='应龙劫试玩记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};update();
 </script></body></html>
