@@ -1,0 +1,57 @@
+﻿<!doctype html><html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>应龙劫 · 长歌篇 | 试玩记录</title>
+<style>
+*{box-sizing:border-box}body{background:#101b31;color:#fbefd8;margin:0;font:16px/1.7 "Microsoft YaHei",sans-serif}main{max-width:850px;margin:auto;padding:25px 18px 80px}
+h1,h2{font-family:STKaiti,KaiTi,serif;font-weight:500;letter-spacing:2px;margin:8px 0}h1{font-size:36px}h2{font-size:24px;color:#ffdfab}article,section{padding:18px 20px;border:1px solid #45516a;background:linear-gradient(107deg,#1e2c45,#18233b);margin:18px 0;border-radius:14px}p{margin:9px 0}
+input,textarea,select,button{font:inherit;border:1px solid #606e80;color:#ffefd8;background:#111b2e;border-radius:8px;padding:10px 12px;margin:4px 0 12px;width:100%}button{border:1px solid #ffd196;background:#f6d49c;color:#442418;cursor:pointer;width:auto;margin:8px 12px 8px 0;font-weight:bold}button.alt{background:transparent;color:#ffdba4}
+label{display:block}textarea{min-height:96px}small,.muted{color:#bed2e0}b,output{color:#90ebdb}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #91fbdd}
+#result{white-space:pre-line;line-height:2}.badge{color:#efc17f;letter-spacing:4px;font-size:13px}#export{min-height:300px}footer{margin-top:24px;font-size:14px;color:#bcc6d8}
+</style></head>
+<body><main>
+<div class="badge">纸 海 棠　／　长 歌 篇　　独 立 试 玩　　CD73083C</div>
+<h1>这趟旅程，你记住了什么？</h1>
+<p class="muted">请独立填写。这里不收集姓名，不联网，不会自动发送。记录只留在这台设备的浏览器里。换设备前请导出。</p>
+<form id="sheet">
+<section><h2>一　先写下印象</h2>
+<label>玩家代号<input name="玩家代号" placeholder="可用昵称"></label>
+<label>日期与设备<input name="设备" placeholder="日期、机型、系统、浏览器、横竖屏"></label>
+<label>进度和设置<input name="游玩条件" placeholder="章节及用时、画质和耳机、首次或重玩、攻略、自动、倍速"></label>
+<label>离开画面十分钟后，你还记得哪些动作、物件和后来的变化？<textarea name="自由回忆" placeholder="先写原话，不必记住名字。展开评分后这段话将锁定，没玩到可以留空。"></textarea></label>
+<label>哪一刻最想继续，哪一刻最想退出？<textarea name="印象" placeholder="可以记录卡住的地方、误触、看不清的字或听不清的声音。"></textarea></label>
+<button id="unlock" type="button">锁定原话，展开评分</button><p id="state" role="status"></p></section>
+<div id="ratings" hidden></div>
+<section>
+<h2>带走记录</h2><p>可以只交一部分。未测试的维度保留「待验」。评分由成功的任务数换算，未填的项目不参与计算。</p>
+<div id="result"></div>
+<button type="button" id="preview">整理记录</button><button type="button" id="download" class="alt">保存为文本</button>
+<textarea id="export" hidden readonly aria-label="可复制的记录"></textarea>
+</section></form>
+<footer>如果发生卡死或存档异常，请写下最后一个能操作的画面、点过的按钮、能否重现和刷新后的进度。请保留原始记录，便于之后对照修复版本。</footer>
+</main><script>
+const rows=[
+['美术风格',5,'对照灵圃与主角、长安与百花楼、火场与骑乘、龙冢与石麒麟、结局与团圆插画。人物比例、明暗描边、落脚遮挡、画面与界面至少三项协调，而且没有角色错认、断肢或拼接异常，计一组。',[5,4,3,2]],
+['操作跟手',20,'点地改向、寻路、对白选择、切换敌人、出招或返回，各试四次，包含转屏。一次命中、无连触、无需补点且迅速看到响应计一次。',[20,18,16,13]],
+['动效与声音',5,'一倍速听符文落位、普攻命中、治疗、胜利、切回地图。每次声画合拍、强弱自然且不盖住提示计一次。再确认静音和恢复没有持续重叠。',[5,4,3,2]],
+['信息可读性',8,'各用五秒找出主线目标、说话者、选择差别、行动者、目标气血、重击警告、连携格数、油车耐久。正确指出且无需猜测计一次。',[8,7,6,4]],
+['难度曲线',5,'仅限第一次手动体验。英招两次内掌握攻防，守十招、冬使问答、幻旗各三次内能理解并应对，终战四次内了解三阶段并过关。分别写下准备做什么、失败原因和尝试次数。',[5,4,3,2]],
+['体验辨识度',5,'先提交上方的自由回忆。由评审对照五组标杆，能说出特定动作或选择及后果计一组。如果提前看过答案、没有看过对应片段或没有独立回忆记录，请保留待验。',[5,4,3,2]]
+];
+const el=id=>document.getElementById(id),form=el('sheet'),store='changgex.test.player.CD73083C';
+el('ratings').innerHTML='<h2>二　按任务记录</h2><p>没有完整体验该组，选「待验」。经历过全部任务但都没有成功，选 0。</p>'+rows.map(([s,n,h],i)=>'<article><h2>B'+(i+1)+'　'+s+'</h2><p>'+h+'</p><label>成功数　<output id="s'+i+'"></output><select name="B'+(i+1)+'"><option value="">待验</option>'+Array.from({length:n+1},(_,j)=>'<option value="'+j+'">'+j+' / '+n+'</option>').join('')+'</select></label>'+(i===2?'<label>静音与恢复<select name="静音"><option value="">待验</option><option>正常</option><option>持续响或重叠</option></select></label>':'')+'<label>证据与建议<textarea name="B'+(i+1)+'记录"></textarea></label></article>').join('');
+function update(){
+ const data=Object.fromEntries(new FormData(form));data.已展开=!el('ratings').hidden;let scores=[];
+ rows.forEach(([title,n,h,threshold],i)=>{let v=data['B'+(i+1)],s=v===''?null:1+threshold.filter(x=>+v>=x).length;if(i===2&&s){if(!data.静音)s=null;else if(data.静音!=='正常')s=Math.min(2,s)}if(i===5&&!data.自由回忆.trim())s=null;el('s'+i).value=s?s+' 分':'待验';scores.push(s)});
+ el('result').textContent='真人独立评分　'+scores.map((v,i)=>'B'+(i+1)+' '+(v||'待验')).join('　')+'\n'+(scores.every(Boolean)?'个人平均 '+(scores.reduce((a,b)=>a+b,0)/6).toFixed(2)+' / 5，仍需与独立评审对照。':'尚有未验证维度，暂不计算总分。');
+ try{localStorage.setItem(store,JSON.stringify(data));el('state').textContent='记录已保留在当前浏览器。'}catch{el('state').textContent='浏览器未保存，请使用下方的保存按钮。'}
+ el('export').value='应龙劫 · 长歌篇　试玩记录　CD73083C\n'+Object.entries(data).filter(([k])=>k!=='已展开').map(([k,v])=>k+'　'+(v||'未填写')).join('\n')+'\n'+el('result').textContent
+}
+try{let saved=JSON.parse(localStorage.getItem(store)||'{}');for(let [k,v] of Object.entries(saved))if(form.elements[k])form.elements[k].value=v;el('ratings').hidden=!saved.已展开}catch{}
+function lock(){
+ form.elements['自由回忆'].readOnly=true;el('unlock').hidden=true;el('ratings').hidden=false
+}
+if(!el('ratings').hidden)lock();
+el('unlock').onclick=()=>{lock();update();el('ratings').scrollIntoView()};
+form.oninput=update;form.onsubmit=e=>e.preventDefault();
+el('preview').onclick=()=>{update();el('export').hidden=false;el('export').select()};
+el('download').onclick=()=>{update();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',el('export').value],{type:'text/plain;charset=utf-8'}));a.download='长歌篇试玩记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};update();
+</script></body></html>
